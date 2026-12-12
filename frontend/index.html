@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+   FRONTEND - Sistema de Biblioteca con Microservicios
+  ------------------------------------------------------------
+   Interfaz web que consume las APIs REST de los tres
+   microservicios (Usuarios, Libros y Préstamos).
+   Se organiza en pestañas, una por microservicio.
+  ============================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca · Microservicios</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Encabezado con el estado de cada microservicio -->
+  <header>
+    <div class="marca">
+      <span class="logo">📚</span>
+      <div>
+        <h1>Biblioteca Digital</h1>
+        <p>Aplicación web con arquitectura de microservicios</p>
+      </div>
+    </div>
+    <!-- Indicadores: verde = servicio activo, rojo = caído -->
+    <div class="estados">
+      <span class="estado" id="estado-usuarios">Usuarios</span>
+      <span class="estado" id="estado-libros">Libros</span>
+      <span class="estado" id="estado-prestamos">Préstamos</span>
+    </div>
+  </header>
+
+  <!-- Navegación por pestañas -->
+  <nav>
+    <button class="tab activa" data-tab="usuarios">👤 Usuarios</button>
+    <button class="tab" data-tab="libros">📖 Libros</button>
+    <button class="tab" data-tab="prestamos">🔄 Préstamos</button>
+  </nav>
+
+  <!-- Contenedor de mensajes (éxito / error) -->
+  <div id="mensaje" class="mensaje oculto"></div>
+
+  <main>
+    <!-- ================= PESTAÑA USUARIOS ================= -->
+    <section id="usuarios" class="panel activo">
+      <div class="tarjeta">
+        <h2>Registrar usuario</h2>
+        <form id="form-usuario">
+          <label>Cédula <input name="cedula" maxlength="10" placeholder="0912345678" required /></label>
+          <label>Nombre completo <input name="nombre" placeholder="Nombre y apellido" required /></label>
+          <label>Correo <input name="correo" type="email" placeholder="correo@ejemplo.com" required /></label>
+          <label>Teléfono <input name="telefono" placeholder="0991234567" /></label>
+          <button type="submit">Registrar usuario</button>
+        </form>
+      </div>
+      <div class="tarjeta">
+        <div class="titulo-tabla">
+          <h2>Usuarios registrados</h2>
+          <button class="secundario" onclick="cargarUsuarios()">↻ Actualizar</button>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th>Cédula</th><th>Nombre</th><th>Correo</th><th>Teléfono</th></tr></thead>
+          <tbody id="tabla-usuarios"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= PESTAÑA LIBROS ================= -->
+    <section id="libros" class="panel">
+      <div class="tarjeta">
+        <h2>Registrar libro</h2>
+        <form id="form-libro">
+          <label>ISBN <input name="isbn" placeholder="978-9978-..." required /></label>
+          <label>Título <input name="titulo" required /></label>
+          <label>Autor <input name="autor" required /></label>
+          <label>Año <input name="anio" type="number" min="1000" max="2100" /></label>
+          <label>Categoría <input name="categoria" placeholder="Novela, Derecho, Ciencia..." /></label>
+          <button type="submit">Registrar libro</button>
+        </form>
+      </div>
+      <div class="tarjeta">
+        <div class="titulo-tabla">
+          <h2>Catálogo de libros</h2>
+          <!-- Filtro: mostrar solo disponibles (consulta ?disponibles=true) -->
+          <label class="check"><input type="checkbox" id="solo-disponibles" /> Solo disponibles</label>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th>ISBN</th><th>Título</th><th>Autor</th><th>Año</th><th>Estado</th></tr></thead>
+          <tbody id="tabla-libros"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= PESTAÑA PRÉSTAMOS ================= -->
+    <section id="prestamos" class="panel">
+      <div class="tarjeta">
+        <h2>Registrar préstamo</h2>
+        <p class="ayuda">El microservicio de Préstamos valida contra Usuarios (que exista) y Libros (que esté disponible) antes de registrar.</p>
+        <form id="form-prestamo">
+          <label>Usuario
+            <select name="usuario_id" id="select-usuario" required></select>
+          </label>
+          <label>Libro disponible
+            <select name="libro_id" id="select-libro" required></select>
+          </label>
+          <label>Fecha de devolución <input name="fecha_devolucion" type="date" required /></label>
+          <button type="submit">Registrar préstamo</button>
+        </form>
+      </div>
+      <div class="tarjeta">
+        <div class="titulo-tabla">
+          <h2>Historial de préstamos</h2>
+          <button class="secundario" onclick="cargarPrestamos()">↻ Actualizar</button>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th>Usuario</th><th>Libro</th><th>Préstamo</th><th>Devolución</th><th>Estado</th><th>Acción</th></tr></thead>
+          <tbody id="tabla-prestamos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>Usuarios :3001 · Libros :3002 · Préstamos :3003</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
