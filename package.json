@@ -1,0 +1,10 @@
+{
+  "name": "biblioteca-microservicios",
+  "version": "1.0.0",
+  "description": "Aplicación web con arquitectura de microservicios: Usuarios, Libros y Préstamos",
+  "scripts": {
+    "instalar": "cd usuarios-service && npm install && cd ../libros-service && npm install && cd ../prestamos-service && npm install && cd ../frontend && npm install",
+    "start": "node iniciar.js"
+  },
+  "license": "MIT"
+}
